@@ -71,9 +71,24 @@ const ContactPage = () => {
 
     } catch (error) {
       console.error("Error sending message:", error);
+
+      // Show the real reason instead of one generic message, so a broken
+      // Firebase setup is diagnosable from the UI and not just the console.
+      const reason =
+        {
+          "permission-denied":
+            "Sending is blocked by the database permissions. Please email me directly instead.",
+          "invalid-api-key":
+            "The database key is not valid. Please email me directly instead.",
+          unavailable:
+            "Could not reach the database. Please check your connection and try again.",
+          "quota-exceeded":
+            "The message service has reached its limit. Please email me directly instead.",
+        }[error?.code] ?? "Something went wrong. Please try again later.";
+
       Swal.fire({
         title: 'Error!',
-        text: 'Something went wrong. Please try again later.',
+        text: reason,
         icon: 'error',
         confirmButtonColor: '#6366f1'
       });

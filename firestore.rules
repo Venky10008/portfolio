@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Rules for the "Contact me" form in src/Pages/Contact.jsx.
+//
+// Visitors are anonymous, so they must be able to CREATE a message - but they
+// must never be able to READ the inbox, edit it, or delete it. The site shows
+// static comments and never reads this collection, so reads stay closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /messages/{messageId} {
+      allow create: if isValidMessage();
+      allow read, update, delete: if false;
+    }
+
+    // Only the four fields the form actually writes, with sane size limits.
+    // timestamp must equal the commit time so it cannot be back-dated or faked.
+    function isValidMessage() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['name', 'email', 'message', 'timestamp'])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.email is string
+        && data.email.size() <= 200
+        && data.message is string
+        && data.message.size() > 0
+        && data.message.size() <= 2000
+        && data.timestamp == request.time;
+    }
+  }
+}
