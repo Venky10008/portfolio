@@ -7,9 +7,9 @@ const UserInfo = {
     email: "anonymous23636@gmail.com",
     phone: "9866342962",
     social: {
-        github: "https://github.com",
+        github: "https://github.com/Venky10008",
         linkedin: "https://www.linkedin.com/in/venkatesh-pola-8b5797238/",
-        instagram: "https://instagram.com", // Placeholder
+        instagram: "https://www.instagram.com/im_rare_143/",
     },
     skills: [
         "Application Development",
