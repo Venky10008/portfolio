@@ -16,7 +16,7 @@ const TypewriterEffect = ({ text }) => {
       } else {
         clearInterval(timer);
       }
-    }, 260);
+    }, 90);
 
     return () => clearInterval(timer);
   }, [text]);
@@ -31,8 +31,8 @@ const TypewriterEffect = ({ text }) => {
 
 const BackgroundEffect = () => (
   <div className="absolute inset-0 overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/20 to-purple-600/20 blur-3xl animate-pulse" />
-    <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/10 via-transparent to-purple-600/10 blur-2xl animate-float" />
+    <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/20 to-purple-600/20" />
+    <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/10 via-transparent to-purple-600/10" />
   </div>
 );
 
@@ -59,8 +59,8 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
       setIsLoading(false);
       setTimeout(() => {
         onLoadingComplete?.();
-      }, 1000);
-    }, 4000);
+      }, 600);
+    }, 2200);
 
     return () => clearTimeout(timer);
   }, [onLoadingComplete]);
@@ -69,7 +69,6 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
     exit: {
       opacity: 0,
       scale: 1.1,
-      filter: "blur(10px)",
       transition: {
         duration: 0.8,
         ease: "easeInOut",
