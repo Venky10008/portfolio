@@ -357,7 +357,7 @@ export default function FullWidthTabs() {
               transition={{ duration: 0.3, ease: "easeInOut" }}
             >
               <TabPanel value={value} index={2}>
-                <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
+                <div className="container mx-auto flex justify-center items-center overflow-hidden pb-4">
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
                     {techStacks.map((stack, index) => (
                       <div
