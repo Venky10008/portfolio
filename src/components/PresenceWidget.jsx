@@ -5,6 +5,8 @@ export default function PresenceWidget() {
   const [activities, setActivities] = useState([]);
 
   useEffect(() => {
+    const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if (!isLocal) return;
     const fetchPresence = async () => {
       try {
         const res = await fetch("http://localhost:3001/api/presence");
@@ -53,7 +55,7 @@ export default function PresenceWidget() {
     };
 
     fetchPresence();
-    const interval = setInterval(fetchPresence, 5000);
+    const interval = setInterval(() => { if (!document.hidden) fetchPresence(); }, 30000);
     return () => clearInterval(interval);
   }, []);
 

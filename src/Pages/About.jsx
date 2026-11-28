@@ -1,4 +1,4 @@
-import { useEffect, memo, useMemo } from "react"
+import { useEffect, useRef, useState, memo, useMemo } from "react"
 import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
@@ -28,47 +28,58 @@ const Header = memo(() => (
   </div>
 ));
 
-const ProfileImage = memo(() => (
-  <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
-    <div
-      className="relative group"
-      data-aos="fade-up"
-      data-aos-duration="1000"
-    >
-      {/* Optimized gradient backgrounds with reduced complexity for mobile */}
-      <div className="absolute -inset-6 opacity-[25%] z-0 hidden sm:block">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 rounded-full blur-2xl animate-spin-slower" />
-        <div className="absolute inset-0 bg-gradient-to-l from-fuchsia-500 via-rose-500 to-pink-600 rounded-full blur-2xl animate-pulse-slow opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-600 via-cyan-500 to-teal-400 rounded-full blur-2xl animate-float opacity-50" />
-      </div>
+const ProfileImage = memo(() => {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
 
-      <div className="relative">
-        <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-[0_0_40px_rgba(120,119,198,0.3)] transform transition-all duration-700 group-hover:scale-105">
-          <div className="absolute inset-0 border-4 border-white/20 rounded-full z-20 transition-all duration-700 group-hover:border-white/40 group-hover:scale-105" />
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.35) setShown(true)
+      else if (entry.intersectionRatio === 0) setShown(false)
+    }, { threshold: [0, 0.35] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
-          {/* Optimized overlay effects - disabled on mobile */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-10 transition-opacity duration-700 group-hover:opacity-0 hidden sm:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-500/20 via-transparent to-blue-500/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
+  const circleStyle = {
+    opacity: shown ? 1 : 0,
+    transform: shown ? "scale(1)" : "scale(0.6)",
+    transition: "opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+  }
+  const riseStyle = {
+    opacity: shown ? 1 : 0,
+    transform: shown ? "translateY(0)" : "translateY(45%)",
+    transition: "opacity 350ms ease-out 350ms, transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 350ms"
+  }
 
-          <img
-            src="/Profile_Venky.jpg?v=3"
-            alt="Profile"
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
-            loading="lazy"
-          />
+  return (
+    <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
+      <div className="relative group" ref={ref}>
+        <div className="absolute -inset-6 opacity-[25%] z-0 hidden sm:block">
+          <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 rounded-full blur-2xl animate-spin-slower" />
+        </div>
 
-          {/* Advanced hover effects - desktop only */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 z-20 hidden sm:block">
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-white/10 to-transparent transform translate-y-full group-hover:-translate-y-full transition-transform duration-1000 delay-100" />
-            <div className="absolute inset-0 rounded-full border-8 border-white/10 scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow" />
+        <div className="relative w-64 sm:w-72 aspect-[100/110] mt-[8%] transition-transform duration-700 group-hover:scale-105">
+          <div style={circleStyle} className="absolute bottom-0 left-0 right-0 aspect-square rounded-full bg-gradient-to-b from-[#1e1b4b] via-[#3b1d8f] to-[#7c3aed]/70 border-4 border-white/20 shadow-[0_0_40px_rgba(120,119,198,0.35)]" />
+          <div className="absolute bottom-0 left-0 right-0 aspect-square rounded-full overflow-hidden">
+            <img src="/about-pop3.webp" alt="Profile" width="810" height="885" className="absolute left-0 w-full h-auto max-w-none" style={{ top: "-10%", ...riseStyle }} loading="lazy" decoding="async" />
           </div>
+          <img
+            src="/about-pop3.webp"
+            alt=""
+            width="810"
+            height="885"
+            className="absolute left-0 top-0 w-full h-auto"
+            style={{ clipPath: "inset(0 0 66% 0)", ...riseStyle }}
+            loading="lazy" decoding="async"
+          />
         </div>
       </div>
     </div>
-  </div>
-));
-
+  )
+})
 const StatCard = memo(({ icon: Icon, color, value, label, description, animation, onClick }) => (
   <div data-aos={animation} data-aos-duration={1300} className="relative group cursor-pointer" onClick={onClick}>
     <div className="relative z-10 bg-gray-900/50 backdrop-blur-lg rounded-2xl p-6 border border-white/10 overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col justify-between">
@@ -185,7 +196,7 @@ const AboutPage = () => {
 
   return (
     <div
-      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0"
+      className="h-auto pb-8 sm:pb-12 text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-0 sm:mt-4"
       id="About"
     >
       <Header />
@@ -211,7 +222,7 @@ const AboutPage = () => {
             </h2>
 
             <p
-              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
+              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-left pb-4 sm:pb-0"
               data-aos="fade-right"
               data-aos-duration="1500"
             >
