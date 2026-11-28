@@ -27,7 +27,7 @@ const UserInfo = {
             Title: "VoiceLink AI",
             Description: "VoiceLink AI is an emotion-aware AI voice companion that talks, listens and adapts to how you feel. It offers real-time voice calls, a library of AI voices, custom personalities, voice sharing with permission controls, and full conversation history — all inside one clean dashboard.",
             Link: "https://voicelinkai.vercel.app/",
-            Img: "/voicelink_ai.png",
+            Img: "/voicelink_ai.webp",
             TechStack: ["React.js", "Tailwind CSS", "Vite", "JavaScript (ES6+)", "Firebase", "Vercel"],
             Features: [
                 "Real-time Voice Calls — natural spoken conversations with low-latency AI responses",
@@ -43,7 +43,7 @@ const UserInfo = {
             Title: "Voice2Task AI",
             Description: "Voice2Task AI is an autonomous task runner that turns a plain-English command into a real action on your own machine. It drives your logged-in Chrome to send WhatsApp messages, fill web forms and repair spreadsheets, while a live dashboard streams every agent step as it happens.",
             Link: "",
-            Img: "/voice2task_ai.png",
+            Img: "/voice2task_ai.webp",
             TechStack: ["React.js", "TanStack Router", "Vite", "Tailwind CSS", "TypeScript", "Python", "FastAPI", "Playwright"],
             Features: [
                 "Browser Automation — runs real tasks on live websites using your existing Chrome profile and logins",
@@ -59,7 +59,7 @@ const UserInfo = {
             Title: "HireLocal AI",
             Description: "AI-Powered Platform to Find Trusted Local Workers Across India. Developed for FlowZint AI Hackathon 2026. Understands home problems via text or photo, analyzes severity, provides DIY fixes or matches verified local workers near you. Supports multiple Indian languages with AI chat-based worker registration.",
             Link: "https://hirelocal-ai.vercel.app/",
-            Img: "/hirelocal_ai.png",
+            Img: "/hirelocal_ai.webp",
             TechStack: ["React.js", "Tailwind CSS", "Vite", "JavaScript (ES6+)", "AI Integration", "Firebase", "Google Places API"],
             Features: [
                 "Smart AI Problem Analysis — describe issues in any Indian language or upload a photo",
@@ -75,7 +75,7 @@ const UserInfo = {
             Title: "Opportunity India",
             Description: "Opportunity India is a hyperlocal platform that helps students and job seekers discover opportunities in their city. It highlights jobs, hackathons, government notifications, free courses, and startup events through a clean and mobile-friendly web interface.",
             Link: "https://opportunity-india.netlify.app/",
-            Img: "/opportunity_india.png",
+            Img: "/opportunity_india.webp",
             TechStack: ["React.js", "Tailwind CSS", "Vite", "JavaScript (ES6+)", "Responsive UI Design"],
             Features: [
                 "City-focused search experience to quickly find nearby opportunities",
@@ -90,31 +90,31 @@ const UserInfo = {
     certificates: [
         {
             id: 1,
-            Img: "/1.png"
+            Img: "/1.webp"
         },
         {
             id: 2,
-            Img: "/2.png"
+            Img: "/2.webp"
         },
         {
             id: 3,
-            Img: "/google_introduction_certificate.png"
+            Img: "/google_introduction_certificate.webp"
         },
         {
             id: 4,
-            Img: "/4.jpg"
+            Img: "/4.webp"
         },
         {
             id: 6,
-            Img: "/6.png"
+            Img: "/6.webp"
         },
         {
             id: 7,
-            Img: "/tcs_ion_certificate.png"
+            Img: "/tcs_ion_certificate.webp"
         },
         {
             id: 8,
-            Img: "/ibm_skillsbuild_certificate.png"
+            Img: "/ibm_skillsbuild_certificate.webp"
         }
     ]
 };
