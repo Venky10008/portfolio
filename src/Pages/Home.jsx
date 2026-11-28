@@ -142,10 +142,10 @@ const Home = () => {
   }, [handleTyping]);
 
   return (
-    <div className="min-h-screen bg-[#030014] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
+    <div className="lg:min-h-[min(100vh,44rem)] bg-[#030014] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
       <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
-        <div className="container mx-auto min-h-screen flex flex-col justify-center pt-20">
-          <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-20">
+        <div className="container mx-auto lg:min-h-[min(100vh,44rem)] flex flex-col justify-center pt-24 pb-10">
+          <div className="flex flex-col lg:flex-row items-center justify-center md:justify-between gap-0 sm:gap-12 lg:gap-20">
             {/* Left Column */}
             <div className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
               data-aos="fade-right"
@@ -192,7 +192,7 @@ const Home = () => {
             </div>
 
             {/* Right Column - WebM Video */}
-            <div className="w-full py-0 md:py-[10%] sm:py-0 lg:w-1/2 h-[260px] sm:h-[400px] lg:h-[600px] xl:h-[750px] relative flex items-center justify-center order-2 lg:order-2  mt-5 sm:mt-0"
+            <div className="w-full py-0 lg:w-1/2 h-[260px] sm:h-[400px] lg:h-[520px] xl:h-[560px] relative flex items-center justify-center order-2 lg:order-2  mt-5 sm:mt-0"
               onMouseEnter={() => setIsHovering(true)}
               onMouseLeave={() => setIsHovering(false)}
               data-aos="fade-left"
@@ -204,14 +204,22 @@ const Home = () => {
 
                 <div className={`relative lg:left-12 z-10 w-full opacity-90 transform transition-transform duration-500 ${isHovering ? "scale-105" : "scale-100"
                   }`}>
-                  <img
-                    src="Animation1.gif"
-                    alt="Developer Animation"
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    poster="/hero-poster.webp"
+                    aria-label="Developer Animation"
                     className={`w-full h-full object-contain transition-all duration-500 ${isHovering
                       ? "scale-[95%] sm:scale-[90%] md:scale-[90%] lg:scale-[90%] rotate-2"
                       : "scale-[90%] sm:scale-[80%] md:scale-[80%] lg:scale-[80%]"
                       }`}
-                  />
+                  >
+                    <source src="/Animation1.webm" type="video/webm" />
+                    <source src="/Animation1.mp4" type="video/mp4" />
+                  </video>
                 </div>
 
                 <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${isHovering ? "opacity-50" : "opacity-20"
